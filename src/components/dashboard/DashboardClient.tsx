@@ -163,30 +163,33 @@ export function DashboardClient({
     if (creatingNote) return;
     setCreatingNote(true);
     try {
-      const supabase = asTypedSupabase(createClient());
       const folderId =
         activeFilter.type === "folder" ? activeFilter.folderId : null;
 
-      const { data, error } = await supabase
-        .from("notes")
-        .insert({
-          user_id: currentUserId,
-          folder_id: folderId,
+      const res = await fetch("/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           title: "Ghi chú chưa có tên",
-          content_json: {
+          folderId,
+          contentJson: {
             type: "doc",
             content: [{ type: "paragraph" }],
           },
-          content_text: "",
-        })
-        .select("*")
-        .single();
+          contentText: "",
+        }),
+      });
 
-      if (error || !data) {
-        throw new Error(error?.message ?? "Không thể tạo ghi chú mới.");
+      const payload = (await res.json().catch(() => ({}))) as {
+        note?: { id: string };
+        error?: string;
+      };
+
+      if (!res.ok || !payload.note?.id) {
+        throw new Error(payload.error ?? "Không thể tạo ghi chú mới.");
       }
 
-      router.push(`/notes/${data.id}`);
+      router.push(`/notes/${payload.note.id}`);
     } catch (err) {
       toast({
         title: "Không thể tạo ghi chú",
@@ -195,7 +198,7 @@ export function DashboardClient({
       });
       setCreatingNote(false);
     }
-  }, [activeFilter, creatingNote, currentUserId, router, toast]);
+  }, [activeFilter, creatingNote, router, toast]);
 
   // Tu dong tao ghi chu neu dieu huong tu /notes?new=1
   const autoCreatedRef = React.useRef(false);

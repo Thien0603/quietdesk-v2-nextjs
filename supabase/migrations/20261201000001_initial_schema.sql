@@ -330,7 +330,7 @@ CREATE POLICY "folders_owner_all" ON public.folders
 DROP POLICY IF EXISTS "notes_select_accessible" ON public.notes;
 CREATE POLICY "notes_select_accessible" ON public.notes
   FOR SELECT TO authenticated
-  USING (public.can_view_note(id));
+  USING (user_id = auth.uid() OR public.can_view_note(id));
 
 DROP POLICY IF EXISTS "notes_insert_owner" ON public.notes;
 CREATE POLICY "notes_insert_owner" ON public.notes
@@ -340,8 +340,8 @@ CREATE POLICY "notes_insert_owner" ON public.notes
 DROP POLICY IF EXISTS "notes_update_editable" ON public.notes;
 CREATE POLICY "notes_update_editable" ON public.notes
   FOR UPDATE TO authenticated
-  USING (public.can_edit_note(id))
-  WITH CHECK (public.can_edit_note(id));
+  USING (user_id = auth.uid() OR public.can_edit_note(id))
+  WITH CHECK (user_id = auth.uid() OR public.can_edit_note(id));
 
 DROP POLICY IF EXISTS "notes_delete_owner" ON public.notes;
 CREATE POLICY "notes_delete_owner" ON public.notes

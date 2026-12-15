@@ -1,13 +1,9 @@
-# QuietDesk — Real-Time Collaborative Notes & Knowledge Workspace
+# QuietDesk V2 — Real-Time Collaborative Notes (Next.js + TypeScript + Yjs + Supabase)
 
-> **Bàn làm việc tĩnh lặng cho tri thức cá nhân và đội nhóm.**
-> Ứng dụng ghi chú cộng tác thời gian thực, hỗ trợ ngoại tuyến (*offline-first*) với **CRDT (Yjs)**, trình soạn thảo khối **Tiptap v3**, và kiến trúc bảo mật **Row-Level Security (RLS)** trên **Supabase PostgreSQL**.
+> **Phiên bản V2 (Modern Full-Stack TypeScript):** Nâng cấp kiến trúc toàn diện từ bản V1 (`tdtu-notes-v1-laravel`: Laravel 11 + PHP + Blade + Bootstrap 5 + Summernote + MySQL + Node.js Socket.IO) sang **Next.js 15, React 19, TypeScript, Tailwind CSS v4, Tiptap v3, Yjs CRDT (`y-indexeddb`) và Supabase (PostgreSQL + RLS + Realtime + Storage)**.
 
-<!-- =======================================================================
-     CHỖ DÁN LINK DEMO SAU KHI DEPLOY VERCEL
-     Thay `Chờ cập nhật` bằng URL thật, ví dụ: https://quietdesk.vercel.app
-======================================================================== -->
-- **Live Demo (Vercel):** `[Chờ cập nhật — dán URL Vercel tại đây sau khi deploy]`
+- **Live Demo (Vercel):** [https://quietdesk-v2-nextjs.vercel.app](https://quietdesk-v2-nextjs.vercel.app)
+- **Phiên bản V1 Legacy (Laravel + PHP + Bootstrap + Socket.IO):** `https://github.com/Thien0603/tdtu-notes-v1-laravel`
 - **Design System:** [DESIGN.md](./DESIGN.md) (*"The Quiet Study Desk"*)
 - **Hướng dẫn Deploy chi tiết:** [DEPLOY_GUIDE.md](./DEPLOY_GUIDE.md)
 

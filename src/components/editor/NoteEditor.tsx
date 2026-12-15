@@ -53,6 +53,7 @@ import { ShareDialog } from "@/components/share";
 import { NoteLockSettings } from "@/components/lock";
 import { AttachmentsDrawer, uploadNoteImage } from "./AttachmentsDrawer";
 import { BubbleToolbar } from "./BubbleToolbar";
+import { EditorToolbar } from "./EditorToolbar";
 import { ExportMenu } from "./ExportMenu";
 import { PresencePill } from "./PresencePill";
 import { SlashMenu } from "./SlashMenu";
@@ -182,6 +183,7 @@ export function NoteEditor({
   const [historyOpen, setHistoryOpen] = useState(false);
   const [attachmentsOpen, setAttachmentsOpen] = useState(false);
   const [tagPopoverOpen, setTagPopoverOpen] = useState(false);
+  const [tablePickerOpen, setTablePickerOpen] = useState(false);
   const [attachmentsRefreshSignal, setAttachmentsRefreshSignal] = useState(0);
 
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -584,8 +586,8 @@ export function NoteEditor({
 
   const fontFamilyClass =
     readingFont === "serif"
-      ? "font-[family-name:var(--font-serif)] leading-[1.72]"
-      : "font-[family-name:var(--font-sans)] leading-[1.65]";
+      ? "font-[family-name:var(--font-serif-stack)] leading-[1.78]"
+      : "font-[family-name:var(--font-sans-stack)] leading-[1.65]";
 
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
@@ -652,22 +654,32 @@ export function NoteEditor({
 
           <button
             type="button"
-            onClick={() =>
-              setReadingFont((prev) => (prev === "sans" ? "serif" : "sans"))
-            }
+            onClick={() => {
+              const nextFont = readingFont === "sans" ? "serif" : "sans";
+              setReadingFont(nextFont);
+              showNotice(
+                "info",
+                nextFont === "serif"
+                  ? "Đã chuyển sang chế độ đọc Serif (Literata)."
+                  : "Đã chuyển sang kiểu chữ Sans (Be Vietnam Pro).",
+              );
+            }}
             title={
               readingFont === "serif"
-                ? "Chuyển về chữ Sans (Be Vietnam Pro)"
-                : "Chế độ đọc Serif (Literata)"
+                ? "Đang dùng chữ có chân (Serif) — bấm để đổi sang Sans"
+                : "Đang dùng chữ không chân (Sans) — bấm để đổi sang Serif dễ đọc lâu"
             }
             aria-pressed={readingFont === "serif"}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-[6px] transition-colors ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-xs font-medium transition-colors ${
               readingFont === "serif"
                 ? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
                 : "text-[var(--color-ink-secondary)] hover:bg-[var(--color-rail)]"
             }`}
           >
-            <BookOpen className="h-4 w-4" strokeWidth={1.5} />
+            <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span className="hidden sm:inline">
+              {readingFont === "serif" ? "Serif" : "Sans"}
+            </span>
           </button>
 
           {canEdit && (
@@ -797,7 +809,11 @@ export function NoteEditor({
             onChange={(e) => handleTitleChange(e.target.value)}
             placeholder="Tiêu đề ghi chú..."
             aria-label="Tiêu đề ghi chú"
-            className="w-full bg-transparent text-[1.75rem] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-muted)] focus:outline-none"
+            className={`w-full bg-transparent text-[1.75rem] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-muted)] focus:outline-none ${
+              readingFont === "serif"
+                ? "font-[family-name:var(--font-serif-stack)]"
+                : "font-[family-name:var(--font-sans-stack)]"
+            }`}
           />
 
           {/* Metadata: Thư mục, Tag, Thống kê từ */}
@@ -893,8 +909,19 @@ export function NoteEditor({
           </div>
         </div>
 
+        {/* Thanh công cụ soạn thảo cố định (chỉ hiện khi có quyền sửa) */}
+        {canEdit && editor && (
+          <EditorToolbar
+            editor={editor}
+            onRequestImageUpload={() => imageInputRef.current?.click()}
+            tablePickerOpen={tablePickerOpen}
+            onTablePickerOpenChange={setTablePickerOpen}
+          />
+        )}
+
         {/* Vùng soạn thảo Tiptap */}
         <div
+          data-reading-font={readingFont}
           className={`tdtu-editor-canvas ${fontSizeClass} ${fontFamilyClass}`}
         >
           {editor ? (
@@ -903,6 +930,7 @@ export function NoteEditor({
               <SlashMenu
                 editor={editor}
                 onRequestImageUpload={() => imageInputRef.current?.click()}
+                onRequestTablePicker={() => setTablePickerOpen(true)}
               />
               <EditorContent editor={editor} />
             </>

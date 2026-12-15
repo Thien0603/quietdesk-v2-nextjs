@@ -71,7 +71,7 @@
 
 .prose-desk h1,
 .ProseMirror h1 {
-  font-family: var(--font-sans-stack);
+  font-family: var(--prose-heading-font, var(--font-sans-stack));
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.25;
@@ -83,7 +83,7 @@
 
 .prose-desk h2,
 .ProseMirror h2 {
-  font-family: var(--font-sans-stack);
+  font-family: var(--prose-heading-font, var(--font-sans-stack));
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.35;
@@ -95,7 +95,7 @@
 
 .prose-desk h3,
 .ProseMirror h3 {
-  font-family: var(--font-sans-stack);
+  font-family: var(--prose-heading-font, var(--font-sans-stack));
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -103,6 +103,18 @@
   margin-top: 1.2em;
   margin-bottom: 0.35em;
   color: var(--color-ink-primary);
+}
+
+.tdtu-editor-canvas[data-reading-font="sans"] {
+  --prose-font-family: var(--font-sans-stack);
+  --prose-heading-font: var(--font-sans-stack);
+  --prose-line-height: 1.65;
+}
+
+.tdtu-editor-canvas[data-reading-font="serif"] {
+  --prose-font-family: var(--font-serif-stack);
+  --prose-heading-font: var(--font-serif-stack);
+  --prose-line-height: 1.78;
 }
 
 .prose-desk p,

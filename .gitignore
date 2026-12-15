@@ -28,3 +28,10 @@ Thumbs.db
 # Vercel & Supabase local temp
 .vercel/
 .supabase/
+
+# Local working notes & TypeScript incremental cache
+HANDOFF_CONTEXT.md
+tsconfig.tsbuildinfo
+
+.vercel
+.env*

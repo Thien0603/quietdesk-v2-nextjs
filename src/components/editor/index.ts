@@ -1,4 +1,5 @@
 export { NoteEditor, type NoteEditorProps, type NoteEditorUser } from "./NoteEditor";
+export { EditorToolbar, type EditorToolbarProps } from "./EditorToolbar";
 export { BubbleToolbar, type BubbleToolbarProps } from "./BubbleToolbar";
 export { SlashMenu, type SlashMenuProps } from "./SlashMenu";
 export { PresencePill, type PresencePillProps } from "./PresencePill";

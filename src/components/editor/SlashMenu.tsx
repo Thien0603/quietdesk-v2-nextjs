@@ -26,6 +26,7 @@ import {
 export interface SlashMenuProps {
   editor: Editor | null;
   onRequestImageUpload: () => void;
+  onRequestTablePicker?: () => void;
 }
 
 interface SlashCommandItem {
@@ -56,7 +57,11 @@ function normalizeText(value: string): string {
     .trim();
 }
 
-export function SlashMenu({ editor, onRequestImageUpload }: SlashMenuProps) {
+export function SlashMenu({
+  editor,
+  onRequestImageUpload,
+  onRequestTablePicker,
+}: SlashMenuProps) {
   const [slashState, setSlashState] = useState<SlashState>({
     open: false,
     query: "",
@@ -143,13 +148,18 @@ export function SlashMenu({ editor, onRequestImageUpload }: SlashMenuProps) {
       },
       {
         id: "table",
-        title: "Bảng 3×3",
-        description: "Chèn bảng có hàng tiêu đề",
+        title: "Chèn bảng (tùy chọn hàng × cột)",
+        description: "Tùy chỉnh số hàng và cột thay vì cố định 3×3",
         keywords: ["table", "bang", "grid", "o"],
-        shortcut: "3x3",
+        shortcut: "R×C",
         icon: Table,
-        execute: (ed) =>
-          ed.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
+        execute: (ed) => {
+          if (onRequestTablePicker) {
+            onRequestTablePicker();
+            return;
+          }
+          ed.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+        },
       },
       {
         id: "divider",
@@ -172,7 +182,7 @@ export function SlashMenu({ editor, onRequestImageUpload }: SlashMenuProps) {
         },
       },
     ],
-    [onRequestImageUpload],
+    [onRequestImageUpload, onRequestTablePicker],
   );
 
   const filteredItems = useMemo(() => {
