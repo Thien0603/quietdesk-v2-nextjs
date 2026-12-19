@@ -1,0 +1,19 @@
+name: Keep-Alive — Supabase Ping
+
+on:
+  schedule:
+    # Chạy mỗi 3 ngày lúc 03:00 UTC (~10:00 giờ Việt Nam) để giữ Supabase Free luôn hoạt động
+    - cron: "0 3 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    name: Ping QuietDesk Health Endpoint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Call /api/health
+        run: |
+          RESPONSE=$(curl -fsS --max-time 25 "https://quietdesk-v2-nextjs.vercel.app/api/health")
+          echo "Health response: $RESPONSE"
+          echo "$RESPONSE" | grep -q '"ok":true'
